@@ -11,6 +11,8 @@ on:
 
   pull_request:
 
+permissions: {}
+
 jobs:
   information:
     runs-on: ubuntu-24.04
@@ -29,6 +31,8 @@ jobs:
   generate-schemas:
     runs-on: ubuntu-24.04
     needs: information
+    permissions:
+      contents: read
     env:
       DEPLOY_URL: ${{ contains(needs.information.outputs.version, 'b') && 'https://beta.esphome.io' || (contains(needs.information.outputs.version, 'dev') && 'https://next.esphome.io' || 'https://esphome.io') }}
     steps:
